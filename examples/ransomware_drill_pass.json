@@ -1,0 +1,18 @@
+{
+  "incidentRef": "BSIG32-DRILL-2026-Q4",
+  "bsiRegId": "BSI-MUK-DEMO-88412",
+  "companyName": "Musterbau Präzisionstechnik GmbH (Synthetische Übung)",
+  "entityClass": "wichtig",
+  "sector": "Verarbeitendes Gewerbe / Maschinenbau / Automotive",
+  "reporterName": "Dr. Markus Beispiel (IT-Leitung / ISB)",
+  "severity": "kritisch",
+  "discoveryIso": "2026-12-30T00:00:00Z",
+  "maliciousSuspected": "yes",
+  "crossBorder": "yes",
+  "customerImpact": true,
+  "summary": "Verschlüsselte Dateien (.locked) auf zwei internen Dateiservern sowie fehlgeschlagene SMB-Anmeldungen festgestellt. Kundenportal DE/AT/NL vorsorglich im Wartungsmodus.",
+  "affectedServices": "Dateiserver FS-01/FS-02, B2B-Kundenportal (DE/AT/NL)",
+  "containment": "Netzwerksegmentierung aktiviert, kompromittiertes VPN-Dienstkonto gesperrt, unveränderliche Offline-Backups verifiziert, IR-Dienstleister alarmiert.",
+  "iocs": "Quell-IP (RFC 5737 Demo): 198.51.100.42 | Dienst: svc_backup_sync.exe",
+  "rootCause": "Kompromittierte VPN-Zugangsdaten ohne FIDO2-MFA bei externem Wartungskonto."
+}

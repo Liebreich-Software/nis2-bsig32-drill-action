@@ -1,0 +1,14 @@
+{
+  "incidentRef": "BSIG32-DRILL-RED-BREACH",
+  "companyName": "Beispiel GmbH",
+  "entityClass": "besonders_wichtig",
+  "sector": "Energie / Strom / Wärme",
+  "reporterName": "ISB Team",
+  "severity": "kritisch",
+  "discoveryIso": "2026-12-20T00:00:00Z",
+  "maliciousSuspected": "yes",
+  "crossBorder": "no",
+  "summary": "Verspäteter Drill mit fehlenden Pflichtangaben zu betroffenen Diensten und Eindämmung.",
+  "affectedServices": "",
+  "containment": ""
+}

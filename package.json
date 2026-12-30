@@ -1,0 +1,33 @@
+{
+  "name": "nis2-bsig32-drill-action",
+  "version": "1.0.0",
+  "description": "Zero-egress German § 32 BSIG (NIS2UmsuCG 06.12.2025) & EU NIS2 Art. 23 Incident Tabletop-Drill & 24h/72h/1-Month Clock GitHub Action & CLI — BSI JSON, CWE-1236 CSV, SHA-256 digest, 0 deps.",
+  "main": "src/index.js",
+  "bin": {
+    "nis2-bsig32-drill": "./src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test tests/bsig32_action.test.mjs"
+  },
+  "keywords": [
+    "nis2",
+    "bsig",
+    "bsig-32",
+    "nis2umsucg",
+    "bsi",
+    "incident-response",
+    "iso-27001",
+    "github-action",
+    "zero-egress"
+  ],
+  "author": "Liebreich Software <support@liebreichsoftware.com>",
+  "license": "Apache-2.0",
+  "homepage": "https://liebreichsoftware.com/de/nis2-24h-bsi-meldung-generator/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Liebreich-Software/nis2-bsig32-drill-action.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

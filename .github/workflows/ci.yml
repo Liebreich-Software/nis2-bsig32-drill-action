@@ -1,0 +1,60 @@
+name: CI — NIS2 / § 32 BSIG Incident Drill Action
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: Unit, Jail & Security Tests (Node 20)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run RED -> GREEN test suite (0 dependencies)
+        run: npm test
+
+  drill-pass:
+    name: Action E2E — § 32 BSIG Ransomware Drill PASS (100% + SLA OK)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run local action on 100% complete § 32 BSIG tabletop drill
+        id: bsig
+        uses: ./
+        with:
+          input-file: examples/ransomware_drill_pass.json
+          output-dir: out-drill
+          now-utc: "2026-12-30T04:00:00Z"
+          fail-on-overdue: "true"
+          fail-on-incomplete: "true"
+      - name: Verify BSI JSON, CWE-1236 CSV & 64-hex SHA-256
+        run: |
+          test "${{ steps.bsig.outputs.valid }}" = "true"
+          test "${{ steps.bsig.outputs.completeness-pct }}" = "100"
+          test "${{ steps.bsig.outputs.missing-fields-count }}" = "0"
+          test "${{ steps.bsig.outputs.stage24h-urgency }}" = "URGENT"
+          echo "${{ steps.bsig.outputs.sha256-digest }}" | grep -qE '^[0-9a-f]{64}$'
+          test -f out-drill/bsi-portal-report.json
+          test -f out-drill/bsig32-drill-protocol.csv
+
+  breached-sla-red-gate:
+    name: Action E2E — Breached SLA & Incomplete § 32 BSIG RED Gate Proof
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify live RED exit=1 on breached 24h/72h SLA & missing mandatory fields
+        run: |
+          set +e
+          node src/cli.js --input examples/breached_sla_incomplete_drill.json --now-utc "2026-12-30T04:00:00Z" --output-dir out-red
+          rc=$?
+          set -e
+          echo "RED § 32 BSIG gate exit code: $rc"
+          test "$rc" -eq 1

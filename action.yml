@@ -1,0 +1,56 @@
+name: "NIS2 / § 32 BSIG Incident Drill & 24h/72h/1M Gate"
+description: "Zero-egress German § 32 BSIG (NIS2UmsuCG) & EU NIS2 Art. 23 tabletop-drill validator & BSI-ready JSON/CSV/SHA-256 evidence generator — 0 deps."
+author: "Liebreich Software"
+branding:
+  icon: "alert-triangle"
+  color: "orange"
+inputs:
+  input-file:
+    description: "Path to § 32 BSIG / NIS2 incident drill JSON file inside workspace."
+    required: true
+  output-dir:
+    description: "Output directory inside workspace for bsi-portal-report.json, CWE-1236 bsig32-drill-protocol.csv, and Markdown summary."
+    required: false
+    default: "nis2-bsig32-drill"
+  now-utc:
+    description: "Optional ISO-8601 UTC timestamp for deterministic CI clock / tabletop-drill replay."
+    required: false
+    default: ""
+  fail-on-overdue:
+    description: "Exit code 1 if either the 24h Frühwarnung or 72h Zwischenmeldung statutory SLA is OVERDUE."
+    required: false
+    default: "true"
+  fail-on-incomplete:
+    description: "Exit code 1 if any of the 7 mandatory § 32 BSIG fields are missing (completeness < 100%)."
+    required: false
+    default: "true"
+  write-summary:
+    description: "Append § 32 BSIG deadline clocks, ISO-27001/NIS2 checklist, and SHA-256 digest to $GITHUB_STEP_SUMMARY."
+    required: false
+    default: "true"
+outputs:
+  valid:
+    description: "'true' if drill JSON & discovery timestamp are valid, else 'false'."
+  completeness-pct:
+    description: "Percentage (0..100) of mandatory § 32 BSIG fields populated."
+  missing-fields-count:
+    description: "Number of missing mandatory § 32 BSIG fields."
+  stage24h-urgency:
+    description: "24h Frühwarnung clock status: OVERDUE, CRITICAL, URGENT, or ON_TRACK."
+  stage72h-urgency:
+    description: "72h Zwischenmeldung clock status: OVERDUE, CRITICAL, URGENT, or ON_TRACK."
+  stage24h-deadline-utc:
+    description: "ISO-8601 UTC deadline for Stage 1 (24h Frühwarnung, § 32 Abs. 1 Nr. 1 BSIG)."
+  stage72h-deadline-utc:
+    description: "ISO-8601 UTC deadline for Stage 2 (72h Zwischenmeldung, § 32 Abs. 1 Nr. 2 BSIG)."
+  stage1m-deadline-utc:
+    description: "ISO-8601 UTC deadline for Stage 3 (1-Monat-Abschlussbericht, § 32 Abs. 1 Nr. 4 BSIG)."
+  sha256-digest:
+    description: "64-hex SHA-256 evidence digest computed over canonical § 32 BSIG payload."
+  bsi-json-path:
+    description: "Path to generated bsi-portal-report.json."
+  csv-path:
+    description: "Path to generated CWE-1236-safe bsig32-drill-protocol.csv."
+runs:
+  using: "node20"
+  main: "src/index.js"
