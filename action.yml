@@ -1,5 +1,5 @@
 name: "NIS2 / § 32 BSIG Incident Drill & 24h/72h/1M Gate"
-description: "Zero-egress German § 32 BSIG (NIS2UmsuCG) & EU NIS2 Art. 23 tabletop-drill validator & BSI-ready JSON/CSV/SHA-256 evidence generator — 0 deps."
+description: "Zero-egress German § 32 BSIG / EU NIS2 Art. 23 incident drill CI gate & BSI-ready JSON/CSV/SHA-256 output."
 author: "Liebreich Software"
 branding:
   icon: "alert-triangle"
