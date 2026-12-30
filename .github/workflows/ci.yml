@@ -36,12 +36,18 @@ jobs:
           fail-on-overdue: "true"
           fail-on-incomplete: "true"
       - name: Verify BSI JSON, CWE-1236 CSV & 64-hex SHA-256
+        env:
+          OUT_VALID: ${{ steps.bsig.outputs.valid }}
+          OUT_COMPLETENESS: ${{ steps.bsig.outputs.completeness-pct }}
+          OUT_MISSING: ${{ steps.bsig.outputs.missing-fields-count }}
+          OUT_URGENCY: ${{ steps.bsig.outputs.stage24h-urgency }}
+          OUT_SHA: ${{ steps.bsig.outputs.sha256-digest }}
         run: |
-          test "${{ steps.bsig.outputs.valid }}" = "true"
-          test "${{ steps.bsig.outputs.completeness-pct }}" = "100"
-          test "${{ steps.bsig.outputs.missing-fields-count }}" = "0"
-          test "${{ steps.bsig.outputs.stage24h-urgency }}" = "URGENT"
-          echo "${{ steps.bsig.outputs.sha256-digest }}" | grep -qE '^[0-9a-f]{64}$'
+          test "${OUT_VALID}" = "true"
+          test "${OUT_COMPLETENESS}" = "100"
+          test "${OUT_MISSING}" = "0"
+          test "${OUT_URGENCY}" = "URGENT"
+          printf '%s\n' "${OUT_SHA}" | grep -qE '^[0-9a-f]{64}$'
           test -f out-drill/bsi-portal-report.json
           test -f out-drill/bsig32-drill-protocol.csv
 
