@@ -2,6 +2,7 @@
 
 [![CI — NIS2 / § 32 BSIG Incident Drill Action](https://github.com/Liebreich-Software/nis2-bsig32-drill-action/actions/workflows/ci.yml/badge.svg)](https://github.com/Liebreich-Software/nis2-bsig32-drill-action/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![GitHub Marketplace](https://img.shields.io/badge/GitHub%20Marketplace-Install%20Action-238636.svg)](https://github.com/marketplace/actions/nis2-32-bsig-incident-drill-24h-72h-1m-gate)
 
 > **German `§ 32 BSIG` (`NIS2UmsuCG`, in Force Since 06.12.2025) & EU `NIS2 Art. 23` Automated Tabletop-Drill CI Gate**
 > Run auditable ISO-27001 / NIS2 incident response drills inside your CI pipeline with **exact statutory `24h` Frühwarnung · `72h` Zwischenmeldung · `1-Month` Abschlussbericht** clocks (`Europe/Berlin` MEZ/MESZ + UTC, leap-year & month-end clamped), **BSI-Portal JSON**, **OWASP CWE-1236 safe CSV**, and **local SHA-256 evidence digest** — **100% zero-egress Node.js 20**, **0 runtime npm dependencies**.
